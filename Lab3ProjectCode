@@ -1,0 +1,95 @@
+package edu.usi.cs358.labs.Week3_Lab1;
+import java.util.Scanner;
+
+/** Lab01 – Campus Utilities Suite (author, date) */
+
+
+public class GradeItem{
+    String name = "Quiz1";
+    double earnedPoints;
+    double possiblePoints;
+
+    public void GradeItem(String name, double earnedPoints, double possiblePoints)
+    {
+        this.name = name;
+        this.earnedPoints = earnedPoints;
+        this.possiblePoints = possiblePoints;
+    }
+
+    public String getName()
+    {
+        return this.name;
+    }
+
+    public double getEarnedPoints()
+    {
+        return this.earnedPoints;
+    }
+
+    public double getPossiblePoints()
+    {
+        return this.possiblePoints;
+    }
+
+    public double percent()
+    {
+        return (this.earnedPoints/this.possiblePoints) * 100;
+    }
+
+    @Override
+    public String toString()
+    {
+        return "(" + (this.earnedPoints/this.possiblePoints) * 100 + "%)";
+    }
+
+
+}
+
+public class Lab3Project {
+
+    public double calculateAverage(ArrayList<ArrayList<GradeItem>> gradelists)
+    {
+        double sumPossiblePoints = 0;
+        double sumEarnedPoints = 0;
+
+        for(int i = 0; i < gradelists.size(); i++)
+        {
+            ArrayList<GradeItem> gradeList = gradelists.get(i);
+            for(int j = 0; i < gradeList; j++)
+            {
+                GradeItem item = gradeList.get(j);
+                sumPossiblePoints += item.getPossiblePoints();
+                sumEarnedPoints += item.getEarnedPoints();
+            }
+        }
+
+        double gradedAverage = (sumEarnedPoints / sumPossiblePoints) * 100;
+        return gradedAverage;
+    }
+
+    static void main()
+    {
+
+        Scanner input = new Scanner(System.in);
+        ArrayList<GradeItem> Quiz1 = new ArrayList<GradeItem>();
+        ArrayList<GradeItem> Quiz2 = new ArrayList<GradeItem>();
+        ArrayList<GradeItem> Quiz3 = new ArrayList<GradeItem>();
+        ArrayList<GradeItem> Quiz4 = new ArrayList<GradeItem>();
+        ArrayList<GradeItem> Quiz5 = new ArrayList<GradeItem>();
+        ArrayList<ArrayList> MasterList = new ArrayList<ArrayList>();
+        MasterList.add(Quiz1);
+        MasterList.add(Quiz2);
+        MasterList.add(Quiz3);
+        MasterList.add(Quiz4);
+        MasterList.add(Quiz5);
+
+        for(int i = 0; i < MasterList.size(); i++)
+        {
+            System.out.println(MasterList[1].name + toString(i));
+        }
+
+        double gradedAverage = calculateAverage(MasterList);
+        System.out.println("Average Grade: " + toString(gradedAverage));
+    }
+
+}
